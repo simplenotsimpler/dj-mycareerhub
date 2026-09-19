@@ -1,0 +1,572 @@
+[
+  {
+    "model": "core.address",
+    "pk": "4ad812c5-9be2-4e9c-97cf-0191de27bea2",
+    "fields": {
+      "short_note": "Residence",
+      "address_line_1": "1007 Mountain Drive",
+      "address_line_2": "",
+      "address_line_3": "",
+      "city": "Gotham",
+      "region": "NJ",
+      "country_code": "US",
+      "postal_code": "07001"
+    }
+  },
+  {
+    "model": "core.address",
+    "pk": "608a7d62-8f8f-4421-a7c0-efc89ebe1cdb",
+    "fields": {
+      "short_note": "Campus",
+      "address_line_1": "500 University Way",
+      "address_line_2": "",
+      "address_line_3": "",
+      "city": "Gotham",
+      "region": "NJ",
+      "country_code": "US",
+      "postal_code": "07003"
+    }
+  },
+  {
+    "model": "core.address",
+    "pk": "811e2a46-b955-4464-ba99-7a0368bebd76",
+    "fields": {
+      "short_note": "Foundation Office",
+      "address_line_1": "1 Foundation Plaza",
+      "address_line_2": "",
+      "address_line_3": "",
+      "city": "Gotham",
+      "region": "NJ",
+      "country_code": "US",
+      "postal_code": "07004"
+    }
+  },
+  {
+    "model": "core.address",
+    "pk": "eb9b7022-57ce-4984-9402-d869be041859",
+    "fields": {
+      "short_note": "Fox",
+      "address_line_1": "100 Applied Sciences Plaza",
+      "address_line_2": "Suite 1800",
+      "address_line_3": "",
+      "city": "Gotham",
+      "region": "NJ",
+      "country_code": "US",
+      "postal_code": "07001"
+    }
+  },
+  {
+    "model": "core.address",
+    "pk": "feb8f1b7-2ac7-4f4c-adfe-1fcf0ff31ff4",
+    "fields": {
+      "short_note": "HQ",
+      "address_line_1": "123 Tech Ave",
+      "address_line_2": "Suite 1",
+      "address_line_3": "",
+      "city": "Gotham",
+      "region": "NJ",
+      "country_code": "US",
+      "postal_code": "07002"
+    }
+  },
+  {
+    "model": "core.highlight",
+    "pk": "3b63e419-bdf1-424c-bbff-7ae0c6cd1692",
+    "fields": {
+      "highlight_text": "Led global expansion and acquisition strategy.",
+      "job": "866e638e-78c8-4a0a-9f2c-0de0db03cb8d",
+      "is_duty": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.highlight",
+    "pk": "58c0ac4f-efbb-44f3-b05e-b24f692450e6",
+    "fields": {
+      "highlight_text": "Introduced enterprise-wide innovation program.",
+      "job": "b6b2aece-914b-4308-902d-8b5c6936e1c4",
+      "is_duty": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.highlight",
+    "pk": "af036c0f-8d3e-4441-8235-49b87d712527",
+    "fields": {
+      "highlight_text": "Oversaw distribution of over $100M in charitable funds.",
+      "job": "5b5961cf-d6e5-4a34-a82e-d4d5ae512061",
+      "is_duty": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.organization",
+    "pk": "33fba9e0-7318-43f0-82e3-c901d632e083",
+    "fields": {
+      "name": "Wayne Enterprises",
+      "short_name": "Wayne Ent.",
+      "website": "https://www.wayneenterprises.com",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.organization",
+    "pk": "747014a1-1219-4fba-94fc-988ad0027326",
+    "fields": {
+      "name": "test org",
+      "short_name": "",
+      "website": "",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.organization",
+    "pk": "960afdf7-8e1c-4dc6-8cf8-6c812b33b8e7",
+    "fields": {
+      "name": "Gotham University",
+      "short_name": "Gotham U",
+      "website": "https://www.gothamu.edu",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.organization",
+    "pk": "9d2a4723-5faf-43cc-8b0d-be9f1cf0d0a7",
+    "fields": {
+      "name": "Wayne Foundation",
+      "short_name": "WF",
+      "website": "https://www.waynefoundation.org",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.organization",
+    "pk": "bc1926bc-c14d-4a52-bc3a-8959a0098b8f",
+    "fields": {
+      "name": "Fox Technologies",
+      "short_name": "Fox Tech",
+      "website": "https://www.foxtech.com",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.orgaddress",
+    "pk": "18e7b14b-6179-4024-a041-fea44f432c15",
+    "fields": {
+      "org": "960afdf7-8e1c-4dc6-8cf8-6c812b33b8e7",
+      "address": "608a7d62-8f8f-4421-a7c0-efc89ebe1cdb",
+      "is_closed": false,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.orgaddress",
+    "pk": "43f4d880-60c3-450c-8afc-2135a09919cc",
+    "fields": {
+      "org": "9d2a4723-5faf-43cc-8b0d-be9f1cf0d0a7",
+      "address": "811e2a46-b955-4464-ba99-7a0368bebd76",
+      "is_closed": false,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.orgaddress",
+    "pk": "5d240a12-3ee2-490a-8a5a-a27299de5c4f",
+    "fields": {
+      "org": "bc1926bc-c14d-4a52-bc3a-8959a0098b8f",
+      "address": "eb9b7022-57ce-4984-9402-d869be041859",
+      "is_closed": false,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.orgaddress",
+    "pk": "719fec53-d51c-4b59-928d-a8cbe464f42d",
+    "fields": {
+      "org": "33fba9e0-7318-43f0-82e3-c901d632e083",
+      "address": "feb8f1b7-2ac7-4f4c-adfe-1fcf0ff31ff4",
+      "is_closed": false,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.orgaddress",
+    "pk": "8db620ef-26e6-4e86-9c3b-786653168627",
+    "fields": {
+      "org": "33fba9e0-7318-43f0-82e3-c901d632e083",
+      "address": "4ad812c5-9be2-4e9c-97cf-0191de27bea2",
+      "is_closed": false,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.contact",
+    "pk": "325d0c68-dfeb-46e9-b6ca-f26e9cf2ecd4",
+    "fields": {
+      "current_reference": true,
+      "background_check": true,
+      "is_retired": false,
+      "is_deceased": false,
+      "name": "Lucius Fox",
+      "position": "President, Fox Technologies",
+      "contact_employer_address": "5d240a12-3ee2-490a-8a5a-a27299de5c4f",
+      "phone": "555-0003",
+      "fax": "",
+      "email": "lucius@foxtech.com",
+      "linkedin": "",
+      "website": "",
+      "known_since": "1995-01-01",
+      "known_from_address": "5d240a12-3ee2-490a-8a5a-a27299de5c4f",
+      "relationship": "36c68a69-27ce-4bc9-a38e-c4d3064a40e7",
+      "relationship_is_former": false,
+      "notes": "Former supervisor and trusted executive."
+    }
+  },
+  {
+    "model": "core.contact",
+    "pk": "37c66111-8d5a-4371-bfd7-257e1c9219f1",
+    "fields": {
+      "current_reference": true,
+      "background_check": true,
+      "is_retired": false,
+      "is_deceased": false,
+      "name": "Alfred Pennyworth",
+      "position": "Butler",
+      "contact_employer_address": "8db620ef-26e6-4e86-9c3b-786653168627",
+      "phone": "555-0001",
+      "fax": "",
+      "email": "alfred@wayneenterprises.com",
+      "linkedin": "",
+      "website": "",
+      "known_since": "1980-01-01",
+      "known_from_address": "8db620ef-26e6-4e86-9c3b-786653168627",
+      "relationship": "e33eaa54-6769-4946-8d35-65a85509b995",
+      "relationship_is_former": false,
+      "notes": "Trusted lifelong assistant and confidant."
+    }
+  },
+  {
+    "model": "core.contact",
+    "pk": "c419ca10-410f-4d6d-b6d0-93277f538cd4",
+    "fields": {
+      "current_reference": false,
+      "background_check": true,
+      "is_retired": false,
+      "is_deceased": false,
+      "name": "Dick Grayson",
+      "position": "Security Consultant",
+      "contact_employer_address": "719fec53-d51c-4b59-928d-a8cbe464f42d",
+      "phone": "555-0002",
+      "fax": "",
+      "email": "dick@wayneenterprises.com",
+      "linkedin": "",
+      "website": "",
+      "known_since": "2000-01-01",
+      "known_from_address": "8db620ef-26e6-4e86-9c3b-786653168627",
+      "relationship": "8f3382a9-b7fe-4c80-8120-130124807af9",
+      "relationship_is_former": false,
+      "notes": "Former ward and current associate."
+    }
+  },
+  {
+    "model": "core.education",
+    "pk": "0fb32511-3c41-43ef-ae00-6d72e1e705ad",
+    "fields": {
+      "institution_address": "18e7b14b-6179-4024-a041-fea44f432c15",
+      "degree": "Executive Training Certificate",
+      "courses_only": false,
+      "field_of_study": "Leadership Development",
+      "concentration_minor": "",
+      "start_date": "2003-01-10",
+      "end_date": "2003-12-20",
+      "is_current": false,
+      "score": null,
+      "field_of_study_score": null,
+      "scale": 4.0,
+      "awards": "",
+      "notes": "One-year executive development program"
+    }
+  },
+  {
+    "model": "core.education",
+    "pk": "47714f70-197b-4aa2-add5-cbcf05ec5b3e",
+    "fields": {
+      "institution_address": "18e7b14b-6179-4024-a041-fea44f432c15",
+      "degree": "Bachelor of Science",
+      "courses_only": false,
+      "field_of_study": "Business Administration",
+      "concentration_minor": "Finance",
+      "start_date": "1995-08-15",
+      "end_date": "1999-05-15",
+      "is_current": false,
+      "score": 3.9,
+      "field_of_study_score": null,
+      "scale": 4.0,
+      "awards": "",
+      "notes": "Graduated with honors."
+    }
+  },
+  {
+    "model": "core.education",
+    "pk": "defb1bc2-6b46-4cfd-b72a-e3fe050a3d04",
+    "fields": {
+      "institution_address": "18e7b14b-6179-4024-a041-fea44f432c15",
+      "degree": "Master of Business Administration",
+      "courses_only": false,
+      "field_of_study": "Corporate Strategy",
+      "concentration_minor": "",
+      "start_date": "2000-08-15",
+      "end_date": "2002-05-15",
+      "is_current": false,
+      "score": 4.0,
+      "field_of_study_score": null,
+      "scale": 4.0,
+      "awards": "",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.education",
+    "pk": "ebad1131-3a24-47d4-ae10-b00d99802a7b",
+    "fields": {
+      "institution_address": "18e7b14b-6179-4024-a041-fea44f432c15",
+      "degree": "Executive Training Certificate",
+      "courses_only": false,
+      "field_of_study": "Strategic Planning",
+      "concentration_minor": "",
+      "start_date": "2025-07-14",
+      "end_date": null,
+      "is_current": true,
+      "score": null,
+      "field_of_study_score": null,
+      "scale": 4.0,
+      "awards": "",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.job",
+    "pk": "5b5961cf-d6e5-4a34-a82e-d4d5ae512061",
+    "fields": {
+      "position": "Philanthropy Chair",
+      "position_supplement": "",
+      "summary": "Led strategic community investments through the Wayne Foundation.",
+      "employer_address": "43f4d880-60c3-450c-8afc-2135a09919cc",
+      "client_address": null,
+      "site_address": null,
+      "employer_division": "",
+      "employer_department": "",
+      "client_division": "",
+      "client_department": "",
+      "employment_type": "84c7de86-43bf-43b7-9857-7d686c71a7c3",
+      "start_date": "2000-01-01",
+      "end_date": "2004-12-31",
+      "is_current": false,
+      "salary_from_currency": "USD",
+      "salary_from": "0.00",
+      "salary_to_currency": "USD",
+      "salary_to": "0.00",
+      "salary_per": "7d57660c-13ae-45c8-9bdb-8d8d557a8f52",
+      "location_type": "cc3c0ab8-13a4-4580-af84-344bc93ee30a",
+      "reason_for_leaving": "Focused on enterprise leadership",
+      "okay_to_contact": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.job",
+    "pk": "7a3b0805-f7d1-4dd2-b218-ba45cb304b9c",
+    "fields": {
+      "position": "Gadget Guru",
+      "position_supplement": "Product Tester",
+      "summary": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+      "employer_address": "719fec53-d51c-4b59-928d-a8cbe464f42d",
+      "client_address": null,
+      "site_address": null,
+      "employer_division": "",
+      "employer_department": "",
+      "client_division": "",
+      "client_department": "",
+      "employment_type": "84c7de86-43bf-43b7-9857-7d686c71a7c3",
+      "start_date": "1999-01-15",
+      "end_date": "2000-08-11",
+      "is_current": false,
+      "salary_from_currency": "USD",
+      "salary_from": null,
+      "salary_to_currency": "USD",
+      "salary_to": null,
+      "salary_per": "05be51b1-dc35-4470-ba15-e97563b58f92",
+      "location_type": "cc3c0ab8-13a4-4580-af84-344bc93ee30a",
+      "reason_for_leaving": "",
+      "okay_to_contact": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.job",
+    "pk": "866e638e-78c8-4a0a-9f2c-0de0db03cb8d",
+    "fields": {
+      "position": "Chief Executive Officer",
+      "position_supplement": "",
+      "summary": "Lead Wayne Enterprises to global success across multiple industries.",
+      "employer_address": "8db620ef-26e6-4e86-9c3b-786653168627",
+      "client_address": null,
+      "site_address": null,
+      "employer_division": "",
+      "employer_department": "",
+      "client_division": "",
+      "client_department": "",
+      "employment_type": "84c7de86-43bf-43b7-9857-7d686c71a7c3",
+      "start_date": "2010-01-01",
+      "end_date": null,
+      "is_current": true,
+      "salary_from_currency": "USD",
+      "salary_from": "0.00",
+      "salary_to_currency": "USD",
+      "salary_to": "0.00",
+      "salary_per": "7d57660c-13ae-45c8-9bdb-8d8d557a8f52",
+      "location_type": "b4dc58b7-4191-4d63-b15e-2b2ed27d4018",
+      "reason_for_leaving": "",
+      "okay_to_contact": false,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.job",
+    "pk": "b6b2aece-914b-4308-902d-8b5c6936e1c4",
+    "fields": {
+      "position": "Strategic Advisor",
+      "position_supplement": "",
+      "summary": "Provided innovation and leadership guidance to Fox Technologies.",
+      "employer_address": "719fec53-d51c-4b59-928d-a8cbe464f42d",
+      "client_address": null,
+      "site_address": null,
+      "employer_division": "",
+      "employer_department": "",
+      "client_division": "",
+      "client_department": "",
+      "employment_type": "fd0c8ba3-01cb-4b4b-a2df-7ddca781eb53",
+      "start_date": "2005-01-01",
+      "end_date": "2009-12-31",
+      "is_current": false,
+      "salary_from_currency": "USD",
+      "salary_from": "0.00",
+      "salary_to_currency": "USD",
+      "salary_to": "0.00",
+      "salary_per": "7d57660c-13ae-45c8-9bdb-8d8d557a8f52",
+      "location_type": "cc3c0ab8-13a4-4580-af84-344bc93ee30a",
+      "reason_for_leaving": "Transitioned to CEO at Wayne Enterprises",
+      "okay_to_contact": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.basics",
+    "pk": "683e2cc3-aa9e-46ea-ab31-9fd70fc6af78",
+    "fields": {
+      "name": "Bruce Wayne",
+      "public_display_name": "Bruce Wayne",
+      "website": "https://www.wayneenterprises.com",
+      "address": "4ad812c5-9be2-4e9c-97cf-0191de27bea2",
+      "phone": "555-1234"
+    }
+  },
+  {
+    "model": "core.basicsemail",
+    "pk": "f8ef41eb-f984-45f4-8de4-3ff7e28a7d4f",
+    "fields": {
+      "basics": "683e2cc3-aa9e-46ea-ab31-9fd70fc6af78",
+      "email": "bruce@wayneenterprises.com",
+      "notes": ""
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": "bf1ffe2c-ea06-4d1e-bc77-5e4ab475192e",
+    "fields": {
+      "name": "Technology"
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": "d2a5f9bc-755d-4a21-b6c9-cac8d8be761b",
+    "fields": {
+      "name": "Leadership"
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": "efed7a1c-e73c-44d2-92b9-83f2a1391cb6",
+    "fields": {
+      "name": "Philanthropy"
+    }
+  },
+  {
+    "model": "core.keyword",
+    "pk": "0f723a6c-63fb-44be-a640-0e84e16c48c9",
+    "fields": {
+      "name": "Strategic Planning",
+      "skill": "d2a5f9bc-755d-4a21-b6c9-cac8d8be761b"
+    }
+  },
+  {
+    "model": "core.keyword",
+    "pk": "3ee50249-bd84-4135-8714-794a1bff1100",
+    "fields": {
+      "name": "Social Impact",
+      "skill": "efed7a1c-e73c-44d2-92b9-83f2a1391cb6"
+    }
+  },
+  {
+    "model": "core.keyword",
+    "pk": "5f049436-6c7e-42ad-8911-b79f0cf780b3",
+    "fields": {
+      "name": "Technology Strategy",
+      "skill": "bf1ffe2c-ea06-4d1e-bc77-5e4ab475192e"
+    }
+  },
+  {
+    "model": "core.keyword",
+    "pk": "8296fb80-b166-49de-a2ef-fbf4bd5d04ec",
+    "fields": {
+      "name": "Grantmaking",
+      "skill": "efed7a1c-e73c-44d2-92b9-83f2a1391cb6"
+    }
+  },
+  {
+    "model": "core.keyword",
+    "pk": "93335e48-5f7e-4ca5-8bfb-85f5a94635be",
+    "fields": {
+      "name": "Executive Leadership",
+      "skill": "d2a5f9bc-755d-4a21-b6c9-cac8d8be761b"
+    }
+  },
+  {
+    "model": "core.keyword",
+    "pk": "c258f84f-333e-4faa-8bbd-7426f7a48596",
+    "fields": {
+      "name": "Innovation Management",
+      "skill": "bf1ffe2c-ea06-4d1e-bc77-5e4ab475192e"
+    }
+  },
+  {
+    "model": "core.basicssocialprofile",
+    "pk": "27c5915c-4db9-4ce5-be0b-b6510ce6af71",
+    "fields": {
+      "basics": "683e2cc3-aa9e-46ea-ab31-9fd70fc6af78",
+      "network": "LinkedIn",
+      "username": "brucewayne",
+      "url": "https://linkedin.com/in/brucewayne"
+    }
+  },
+  {
+    "model": "core.basicssocialprofile",
+    "pk": "c2bf8470-543a-4e79-a270-7c261a34a3bc",
+    "fields": {
+      "basics": "683e2cc3-aa9e-46ea-ab31-9fd70fc6af78",
+      "network": "X",
+      "username": "brucewayne",
+      "url": "https://x.com/brucewayne"
+    }
+  }
+]

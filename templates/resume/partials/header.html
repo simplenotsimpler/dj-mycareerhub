@@ -1,0 +1,14 @@
+      <header>
+        <h1>
+          {% if is_public %}
+            {{ basics.public_display_name}}
+          {% else %}
+            {{ basics.name}}
+          {% endif %}
+        </h1>
+        <p class="contact-line">{% if not is_public and phone %}{{phone}} |{% endif %}  {% if email %}{{email}} | {% endif %}{{basics.address.city_region}}</p>
+        <p class="contact-line">          
+          {% if social_urls  %}{{social_urls|join:" | "}} | {% endif %}          
+          {% if basics.website %}{{basics.website}}{% endif %}
+        </p>
+      </header>

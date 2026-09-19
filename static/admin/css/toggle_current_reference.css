@@ -1,0 +1,16 @@
+/* Visually indicate the input is disabled */
+.field-current_reference.is-disabled input {
+  background-color: #f9f9f9;
+  color: #666;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Visually indicate the label is disabled */
+.field-current_reference.is-disabled label {
+  color: #999;
+}
+
+.field-current_reference.is-disabled label:hover {
+  cursor: not-allowed;
+}

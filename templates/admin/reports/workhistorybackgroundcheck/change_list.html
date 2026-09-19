@@ -1,0 +1,28 @@
+{% extends "admin/reports/workhistory/change_list.html" %}
+
+{% block report_note%}
+  Client and site details redacted for confidentiality.
+{% endblock%}
+
+{% comment %} hide confidential clients and sites {% endcomment %}
+        {% block clientblock %}
+          {% if obj.client%}
+            {% if obj.okay_show_client%} 
+              {{ obj.client }}<br>
+              {{obj.client_location}}
+            {% else%}
+              Confidential
+            {% endif %}
+          {% endif %}
+        {% endblock %}
+
+        {% block siteblock %}
+          {% if obj.site %}
+            {% if  obj.okay_show_site %}
+                {{ obj.site }}<br>
+                {{obj.site_location}}
+            {% else%}
+              Confidential
+            {% endif %}          
+          {% endif %}
+        {% endblock%}

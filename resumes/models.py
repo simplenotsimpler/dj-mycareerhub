@@ -1,0 +1,78 @@
+from django.db import models
+from django.urls import reverse
+from django.utils.safestring import mark_safe
+
+from core.models import (
+    Basics,
+    BasicsEmail,
+    BasicsSocialProfile,
+    Education,
+    Job,
+    Keyword,
+)
+from core.utils import UUIDPrimaryKeyModelMixin
+
+"""
+  NOTE: models originally developed in the dj-mch-test-resume repo
+"""
+
+
+class Resume(UUIDPrimaryKeyModelMixin, models.Model):
+    name = models.CharField(max_length=125, unique=True,
+                            verbose_name='Resume name')
+    professional_profile = models.TextField(blank=True, default='')
+    is_public = models.BooleanField(default=False)
+    """
+      NOTE: 
+      -- custom error message for basics required is set in admin. 
+      -- https://forum.djangoproject.com/t/override-error-messages-in-model-field-declaration/23955?utm_source=chatgpt.com
+    """
+
+    basics = models.ForeignKey(
+        Basics, on_delete=models.SET_NULL, null=True, related_name='resumes')
+    email = models.ForeignKey(
+        BasicsEmail,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+    )
+    # NOTE: M2M do not allow for null=True due to intermediary tables storing rows when items exist
+    social_profiles = models.ManyToManyField(
+        BasicsSocialProfile,
+        blank=True
+    )
+    # skills pulled in via keywords
+    keywords = models.ManyToManyField(
+        Keyword,
+        blank=True
+    )
+    jobs = models.ManyToManyField(
+        Job,
+        blank=True
+    )
+
+    educations = models.ManyToManyField(
+        Education,
+        blank=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name or f'Resume {self.pk}'
+
+    # https://www.abidibo.net/blog/2015/01/21/add-links-django-admin-changelist-view/
+
+    # TODO modernize with format_html
+    def print_link(self):
+        return mark_safe(
+            f'<a href="{reverse("resume_detail", args=[self.id])}" target="blank">Print view</a>'
+        )
+    print_link.short_description = 'Print view'
+
+    def word_link(self):
+        return mark_safe(
+            f'<a href="{reverse("get_word_with_pk", args=[self.id])}" target="blank">Word doc</a>'
+        )
+    word_link.short_description = 'Word doc'

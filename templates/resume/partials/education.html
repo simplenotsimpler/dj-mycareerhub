@@ -1,0 +1,13 @@
+      <section>
+        <h2>Relevant Education</h2>
+        {% for education in educations %}
+          <article>
+            <h3>
+              {{education.degree}}, {{education.field_of_study}}
+              <span class="edu-date">
+                {{education.start_date_formatted}} – {{education.end_date_formatted}}
+                </span>
+            </h3>
+            <p>{{education.institution}}, {{education.location}}</p>
+          </article>        
+        {% endfor %}

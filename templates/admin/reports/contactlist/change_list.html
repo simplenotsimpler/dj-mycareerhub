@@ -1,0 +1,82 @@
+{% extends "admin/reports/change_list.html" %} 
+{% comment %} generic contact list template used in specific reports {% endcomment %}
+
+{% block report_content %}
+<section class="section-table-layout">
+  {% for obj in cl.result_list %}
+  <article class="report-entry">
+    <header>
+      <h1>{{ obj.name }}</h1>
+      <div>
+        Current Reference:
+        <strong>{{ obj.current_reference|yesno:"Yes,No" }}</strong>
+      </div>
+      <div>
+        Background Check:
+        <strong>{{ obj.background_check|yesno:"Yes,No" }}</strong>
+      </div>
+    </header>
+    <dl>
+      <dt>Phone</dt>
+      <dd>{{ obj.phone_national }}</dd>
+      <dt>Fax</dt>      
+      <dd>{{ obj.fax_national }}</dd>      
+      <dt>Email</dt>
+      <dd>{{ obj.email }}</dd>
+      <dt>Position</dt>
+      <dd>{{obj.position}}</dd>
+      <dt>Relationship</dt>
+      <dd>{{obj.relationship}}</dd>      
+      <dt>Contact Employer</dt>
+      <dd>{{obj.contact_employer}}</dd>
+      <dt>Contact Employer Address</dt>
+      <dd>
+        {% if obj.contact_employer_address %}
+        <address>
+            {% if obj.contact_employer_address.address.address_line_1 %}
+              {{obj.contact_employer_address.address.address_line_1}}<br>
+            {% endif %}
+            {% if obj.contact_employer_address.address.address_line_2 %}
+              {{obj.contact_employer_address.address.address_line_2}}<br>
+            {% endif %}
+            {% if obj.contact_employer_address.address.address_line_3 %}
+              {{obj.contact_employer_address.address.address_line_3}}<br>
+            {% endif %}
+            {{obj.contact_employer_address.address.city_region}}{% if obj.contact_employer_address.address.postal_code %} {{obj.contact_employer_address.address.postal_code}}{% endif %}                
+          </address>
+          {% else %}
+            N/A
+          {% endif %}
+      </dd>
+      <dt>Known Since</dt>
+      <dd>{{ obj.known_since }}</dd>
+      <dt>How long known</dt>
+      <dd>{{ obj.how_long_known}}</dd>      
+      <dt>Known From Org</dt>
+      <dd>{{ obj.known_from }}</dd>
+      <dt>Known From Address</dt>
+      <dd>
+        {% if obj.known_from_address %}
+        <address>
+            {% if obj.known_from_address.address.address_line_1 %}
+              {{obj.known_from_address.address.address_line_1}}<br>
+            {% endif %}
+            {% if obj.known_from_address.address.address_line_2 %}
+              {{obj.known_from_address.address.address_line_2}}<br>
+            {% endif %}
+            {% if obj.known_from_address.address.address_line_3 %}
+              {{obj.known_from_address.address.address_line_3}}<br>
+            {% endif %}
+            {{obj.known_from_address.address.city_region}}{% if obj.known_from_address.address.postal_code %} {{obj.known_from_address.address.postal_code}}{% endif %}                
+          </address>
+          {% else %}
+            N/A
+          {% endif %}
+      </dd>
+    </dl>
+  </article>
+  {% empty %}
+  <p>No records available.</p>
+  {% endfor %}
+</section>
+{% endblock %}

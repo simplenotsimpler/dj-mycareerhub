@@ -1,0 +1,242 @@
+[
+{
+  "model": "core.contactrelationship",
+  "pk": "36c68a69-27ce-4bc9-a38e-c4d3064a40e7",
+  "fields": {
+    "name": "Supervisor/Manager",
+    "order": 1
+  }
+},
+{
+  "model": "core.contactrelationship",
+  "pk": "5843047c-37ae-41c8-a372-b41393aa8528",
+  "fields": {
+    "name": "Employment Verification",
+    "order": 4
+  }
+},
+{
+  "model": "core.contactrelationship",
+  "pk": "5f8d62ec-d133-4f83-be22-cabaeb883550",
+  "fields": {
+    "name": "Other",
+    "order": 7
+  }
+},
+{
+  "model": "core.contactrelationship",
+  "pk": "731a30a5-3d99-4da0-85a4-5f725269710b",
+  "fields": {
+    "name": "Client",
+    "order": 3
+  }
+},
+{
+  "model": "core.contactrelationship",
+  "pk": "89f758ff-45f3-48c1-be81-3140fb26ae5e",
+  "fields": {
+    "name": "Recruiter",
+    "order": 5
+  }
+},
+{
+  "model": "core.contactrelationship",
+  "pk": "8f3382a9-b7fe-4c80-8120-130124807af9",
+  "fields": {
+    "name": "Peer/Co-Worker",
+    "order": 2
+  }
+},
+{
+  "model": "core.contactrelationship",
+  "pk": "e33eaa54-6769-4946-8d35-65a85509b995",
+  "fields": {
+    "name": "Personal",
+    "order": 6
+  }
+},
+{
+  "model": "core.locationtype",
+  "pk": "b4dc58b7-4191-4d63-b15e-2b2ed27d4018",
+  "fields": {
+    "name": "Hybrid",
+    "order": 3
+  }
+},
+{
+  "model": "core.locationtype",
+  "pk": "b797c8b4-f9b4-45fe-a67b-248fc3531bb3",
+  "fields": {
+    "name": "Remote",
+    "order": 2
+  }
+},
+{
+  "model": "core.locationtype",
+  "pk": "cc3c0ab8-13a4-4580-af84-344bc93ee30a",
+  "fields": {
+    "name": "Onsite",
+    "order": 1
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "5ba80991-db31-4732-b0d3-76493f81904c",
+  "fields": {
+    "name": "Part-Time",
+    "order": 2
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "84c7de86-43bf-43b7-9857-7d686c71a7c3",
+  "fields": {
+    "name": "Full-Time",
+    "order": 1
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "a2495d0d-e8fa-4c02-90ad-3c75aed79727",
+  "fields": {
+    "name": "Internship",
+    "order": 6
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "b46195d8-65ab-4052-8309-f32018b60081",
+  "fields": {
+    "name": "Seasonal",
+    "order": 8
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "b6fac5e4-acb2-4936-973b-9f8e5e41a759",
+  "fields": {
+    "name": "Volunteer",
+    "order": 10
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "bf317d0d-32f9-4495-868b-3a7b87364827",
+  "fields": {
+    "name": "Foreign Remote",
+    "order": 9
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "c8a3c652-07d2-4f0b-a53d-4a7d9ffb0a5c",
+  "fields": {
+    "name": "Apprenticeship",
+    "order": 7
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "da1747aa-011d-4754-b0fc-827b3f773bf6",
+  "fields": {
+    "name": "Freelance",
+    "order": 4
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "fa791026-54ee-4b55-82ff-46b9a8c2c90f",
+  "fields": {
+    "name": "Self-Employed",
+    "order": 3
+  }
+},
+{
+  "model": "core.employmenttype",
+  "pk": "fd0c8ba3-01cb-4b4b-a2df-7ddca781eb53",
+  "fields": {
+    "name": "Contract",
+    "order": 5
+  }
+},
+{
+  "model": "core.salarytype",
+  "pk": "05be51b1-dc35-4470-ba15-e97563b58f92",
+  "fields": {
+    "name": "Hour",
+    "order": 1
+  }
+},
+{
+  "model": "core.salarytype",
+  "pk": "7d57660c-13ae-45c8-9bdb-8d8d557a8f52",
+  "fields": {
+    "name": "Year",
+    "order": 6
+  }
+},
+{
+  "model": "core.salarytype",
+  "pk": "a3f1f988-85b1-4ffd-8f87-b0ef9be19336",
+  "fields": {
+    "name": "Month",
+    "order": 4
+  }
+},
+{
+  "model": "core.salarytype",
+  "pk": "a5b0058c-36b5-456b-8229-8a7374342855",
+  "fields": {
+    "name": "Week",
+    "order": 3
+  }
+},
+{
+  "model": "core.salarytype",
+  "pk": "ded0ef9f-afa8-4eee-a486-265bf4013134",
+  "fields": {
+    "name": "Quarter",
+    "order": 5
+  }
+},
+{
+  "model": "core.salarytype",
+  "pk": "f124b776-44ae-4bea-93e5-3279538f3d7d",
+  "fields": {
+    "name": "Day",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.twittercardtype",
+  "pk": "543f3397-bc78-4edf-b3eb-59881de997c0",
+  "fields": {
+    "name": "player",
+    "order": 4
+  }
+},
+{
+  "model": "portfolio.twittercardtype",
+  "pk": "9bc94eac-74ad-465d-938b-57b6a33069e5",
+  "fields": {
+    "name": "summary",
+    "order": 1
+  }
+},
+{
+  "model": "portfolio.twittercardtype",
+  "pk": "c06e559b-002a-4094-bbb9-41ec20b4a09c",
+  "fields": {
+    "name": "summary_large_image",
+    "order": 2
+  }
+},
+{
+  "model": "portfolio.twittercardtype",
+  "pk": "e4e50d6a-2251-43a4-a63f-ae7dedf9528d",
+  "fields": {
+    "name": "app",
+    "order": 3
+  }
+}
+]

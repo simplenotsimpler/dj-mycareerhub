@@ -1,0 +1,25 @@
+
+extend-exclude = [
+  # Environments
+  ".env", 
+  ".venv",
+  "env/",
+  "venv/",
+  "ENV/",
+  "env.bak/",
+  "venv.bak/",
+  "*/tests.py",
+  "manage.py",  
+  "*/migrations/*"]
+
+[lint]
+# Add the `line-too-long` rule to the enforced rule set. By default, Ruff omits rules that
+# overlap with the use of a formatter, like Black, but we can override this behavior by
+# explicitly adding the rule.
+extend-select = ["I", "N", "Q", "DJ"]
+# does not account for the Django nuances
+#my project not big enough for minor performance concerns
+ignore = ["RUF012", "PERF102"]
+
+[lint.flake8-quotes]
+inline-quotes = "single"

@@ -1,0 +1,34 @@
+[
+{
+  "model": "resumes.resume",
+  "pk": "8fa28183-dc64-42a0-a790-2c0cc3a84a37",
+  "fields": {
+    "name": "resume 1",
+    "professional_profile": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.",
+    "is_public": false,
+    "basics": "683e2cc3-aa9e-46ea-ab31-9fd70fc6af78",
+    "created_at": "2025-07-26T21:56:33.328Z",
+    "updated_at": "2026-02-15T11:31:13.243Z",
+    "social_profiles": [
+      "27c5915c-4db9-4ce5-be0b-b6510ce6af71"
+    ],
+    "keywords": [
+      "0f723a6c-63fb-44be-a640-0e84e16c48c9",
+      "5f049436-6c7e-42ad-8911-b79f0cf780b3",
+      "93335e48-5f7e-4ca5-8bfb-85f5a94635be"
+    ],
+    "jobs": [
+      "866e638e-78c8-4a0a-9f2c-0de0db03cb8d",
+      "b6b2aece-914b-4308-902d-8b5c6936e1c4",
+      "5b5961cf-d6e5-4a34-a82e-d4d5ae512061",
+      "7a3b0805-f7d1-4dd2-b218-ba45cb304b9c"
+    ],
+    "educations": [
+      "ebad1131-3a24-47d4-ae10-b00d99802a7b",
+      "0fb32511-3c41-43ef-ae00-6d72e1e705ad",
+      "defb1bc2-6b46-4cfd-b72a-e3fe050a3d04",
+      "47714f70-197b-4aa2-add5-cbcf05ec5b3e"
+    ]
+  }
+}
+]

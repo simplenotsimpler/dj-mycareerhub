@@ -1,0 +1,70 @@
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+
+  /* Hide Django admin UI elements */
+  #header,
+  #user-tools,
+  #nav-sidebar,
+  #footer,
+  nav,
+  .breadcrumbs,
+  .object-tools,
+  .paginator,
+  .actions,
+  .module caption,
+  .module h2,
+  .module table,
+  #print-action {
+    display: none !important;
+  }
+
+  .report-wrapper {
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-title {
+    font-size: 16pt;
+    margin: 0 0 0.5rem;
+  }
+
+  .report-entry-list {
+    margin: 0 0 0.75rem;
+    page-break-inside: avoid;
+  }
+
+  #content {
+    margin: 0;
+    width: 100%;
+  }
+
+  .section-table-layout {
+    margin-bottom: 0 !important;
+  }
+
+  .report-entry {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    break-after: avoid-page;
+    border: none !important;
+  }
+
+  .report-entry:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}

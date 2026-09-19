@@ -1,0 +1,7 @@
+#changelist table thead th {
+  white-space: wrap;
+}
+
+#changelist tr td {
+  white-space: wrap;
+}

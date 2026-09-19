@@ -1,0 +1,188 @@
+[
+  {
+    "model": "portfolio.seoconfig",
+    "pk": "d532b5f6-0eff-4136-adb4-d14db3a83372",
+    "fields": {
+      "title": "Bruce Wayne - Philanthropist, Entrepreneur",
+      "description": "Official portfolio of Bruce Wayne, CEO of Wayne Enterprises. Innovating for a better Gotham.",
+      "logo": "seo/dummy-logo.png",
+      "favicon": "seo/dummy-favicon.png",
+      "og_type": "website",
+      "og_imgurl": "https://wayneenterprises.com/images/og_image.jpg",
+      "twitter_card_type": "c06e559b-002a-4094-bbb9-41ec20b4a09c"
+    }
+  },
+  {
+    "model": "portfolio.quote",
+    "pk": "73661655-502b-49e4-abc9-0584597d2c21",
+    "fields": {
+      "text": "It's not who I am underneath, but what I do that defines me.",
+      "author": "Bruce Wayne",
+      "cite_href": "https://www.imdb.com/title/tt0372784/quotes/qt0396926",
+      "cite_name": "Batman Begins (2005)",
+      "quote_image": "quote/bruce-wayne-portrait.jpeg",
+      "quote_image_alt_text": ""
+    }
+  },
+  {
+    "model": "portfolio.navigation",
+    "pk": "550dceff-25eb-404d-b87a-87a81a47c943",
+    "fields": {
+      "title": "Main Navigation"
+    }
+  },
+  {
+    "model": "portfolio.navitem",
+    "pk": "1067eca3-4196-427e-8a91-47410db87a0c",
+    "fields": {
+      "navigation": "550dceff-25eb-404d-b87a-87a81a47c943",
+      "title": "Contact",
+      "slug": "contact",
+      "order": 4
+    }
+  },
+  {
+    "model": "portfolio.navitem",
+    "pk": "948147dd-8f25-45df-b4ed-1b82cc93caa2",
+    "fields": {
+      "navigation": "550dceff-25eb-404d-b87a-87a81a47c943",
+      "title": "Skills",
+      "slug": "skills",
+      "order": 3
+    }
+  },
+  {
+    "model": "portfolio.navitem",
+    "pk": "bfa3b6ff-3bce-4e35-9f1e-05d9ae1c5b81",
+    "fields": {
+      "navigation": "550dceff-25eb-404d-b87a-87a81a47c943",
+      "title": "Projects",
+      "slug": "projects",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.navitem",
+    "pk": "d1877438-8943-4935-b4b2-ac599a043865",
+    "fields": {
+      "navigation": "550dceff-25eb-404d-b87a-87a81a47c943",
+      "title": "About",
+      "slug": "about",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.abouthero",
+    "pk": "e775433f-c740-4ea7-b071-e4f2511aaacc",
+    "fields": {
+      "headline": "Bruce Wayne — Building Gotham’s Future",
+      "short_description": "CEO of Wayne Enterprises, dedicated to innovation, philanthropy, and the revitalization of Gotham City.",
+      "cta_text": "Discover My Work",
+      "cta_nav_item": "bfa3b6ff-3bce-4e35-9f1e-05d9ae1c5b81",
+      "hero_visual": "",
+      "hero_visual_alt_text": ""
+    }
+  },
+  {
+    "model": "portfolio.portfolio",
+    "pk": "5ccd1345-8ae3-42a3-bdaf-9a9cf380300b",
+    "fields": {
+      "is_active": true,
+      "navigation": "550dceff-25eb-404d-b87a-87a81a47c943",
+      "seo_config": "d532b5f6-0eff-4136-adb4-d14db3a83372",
+      "basics": "683e2cc3-aa9e-46ea-ab31-9fd70fc6af78",
+      "show_email": true,
+      "email": "f8ef41eb-f984-45f4-8de4-3ff7e28a7d4f",
+      "about_hero": "e775433f-c740-4ea7-b071-e4f2511aaacc",
+      "quote": "73661655-502b-49e4-abc9-0584597d2c21",
+      "contact_cta": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.",
+      "keywords": [
+        "3ee50249-bd84-4135-8714-794a1bff1100",
+        "5f049436-6c7e-42ad-8911-b79f0cf780b3",
+        "8296fb80-b166-49de-a2ef-fbf4bd5d04ec",
+        "c258f84f-333e-4faa-8bbd-7426f7a48596"
+      ],
+      "social_profiles": [
+        "27c5915c-4db9-4ce5-be0b-b6510ce6af71",
+        "c2bf8470-543a-4e79-a270-7c261a34a3bc"
+      ]
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "05a632a3-d9bd-4d13-abcb-440b3bd40730",
+    "fields": {
+      "name": "test",
+      "email": "test@test.com",
+      "phone": "",
+      "message": "test message",
+      "submitted_at": "2025-09-20T19:46:24.930Z"
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "1017f340-c27e-45bb-9e97-4d52cd16dbda",
+    "fields": {
+      "name": "test 2",
+      "email": "test2@test.com",
+      "phone": "",
+      "message": "test2 message",
+      "submitted_at": "2025-09-20T19:51:14.752Z"
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "19efb83e-e77c-444e-a02f-1de31a0e528d",
+    "fields": {
+      "name": "test",
+      "email": "test@test.com",
+      "phone": "",
+      "message": "test message",
+      "submitted_at": "2025-09-20T19:03:48.926Z"
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "39597ef0-cf4a-4ae2-b9ee-a0d4484e3b5c",
+    "fields": {
+      "name": "test log 2",
+      "email": "testlog2@test.com",
+      "phone": "",
+      "message": "test log 2",
+      "submitted_at": "2025-09-20T20:02:56.047Z"
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "a2babd24-5075-42f6-9d74-0dc83ed08390",
+    "fields": {
+      "name": "test log",
+      "email": "testlog@test.com",
+      "phone": "",
+      "message": "test log",
+      "submitted_at": "2025-09-20T19:52:09.880Z"
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "da209ffb-9f17-4eca-9a18-3c5de5787fa1",
+    "fields": {
+      "name": "test",
+      "email": "test@test.com",
+      "phone": "",
+      "message": "test message",
+      "submitted_at": "2025-12-23T11:12:22.082Z"
+    }
+  },
+  {
+    "model": "portfolio.contactsubmission",
+    "pk": "ef874602-301a-48e4-825a-eb47f93dc6cb",
+    "fields": {
+      "name": "test",
+      "email": "test@test.com",
+      "phone": "",
+      "message": "test",
+      "submitted_at": "2025-09-20T19:44:49.488Z"
+    }
+  }
+]

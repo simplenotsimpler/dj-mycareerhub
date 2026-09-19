@@ -1,0 +1,81 @@
+{% extends "admin/reports/change_list.html" %}
+{% comment %} generic workhistory template used in specific reports {% endcomment %}
+
+{% block report_content %}
+<section class="section-table-layout">
+  {% for obj in cl.result_list %}
+    <article class="report-entry">
+      <header>
+        <h1>{{ obj.position }}</h1>
+        <div>Okay to Contact: <strong>{{ obj.okay_to_contact|yesno:"Yes,No" }}</strong></div>
+      </header>
+
+      <dl>
+        <dt>Employer</dt>
+        <dd>{{ obj.employer }}</dd>
+        <dt>Address</dt>
+        <dd>
+          <address>
+            {% comment %}Have to follow through the OrgAddress table to Address table  {% endcomment %}
+            {% if obj.employer_address.address.address_line_1 %}
+              {{ obj.employer_address.address.address_line_1 }}<br>
+            {% endif %}
+            {% if obj.employer_address.address.address_line_2 %}
+              {{ obj.employer_address.address.address_line_2 }}<br>
+            {% endif %}
+            {% if obj.employer_address.address.address_line_3 %}
+              {{ obj.employer_address.address.address_line_3 }}<br>
+            {% endif %}
+            {% if obj.employer_address.address.city or obj.employer_address.address.region or obj.employer_address.address.postal_code %}
+              {{ obj.employer_address.address.city }}{% if obj.employer_address.address.city and obj.employer_address.address.region %}, {% endif %}{{ obj.employer_address.address.region }} {{ obj.employer_address.address.postal_code }}
+            {% endif %}
+          </address>
+        </dd>
+
+        {% comment %} city & state should be sufficient for client and sites {% endcomment %}        
+        <dt>Client</dt>
+        <dd>
+          {% block clientblock %}
+            {% if obj.client%}
+              {{ obj.client }}<br>
+              {{obj.client_location}}
+            {% endif %}
+          {% endblock %}
+        </dd>
+
+        
+        <dt>Site</dt>
+        <dd>
+          {% block siteblock %}
+            {% if obj.site %}
+              {{ obj.site }}<br>
+              {{obj.site_location}}       
+            {% endif %}
+          {% endblock %}
+        </dd>
+
+        <dt>Dates of Employment<br>[Start to End]</dt>
+        <dd>{{ obj.start_date_formatted }} – {{ obj.end_date_formatted }}</dd>
+        
+        <dt>Salary ({{ obj.salary_per }})<br>[Start to End]</dt>
+        <dd>{{ obj.salary_from }} – {{ obj.salary_to }}</dd>
+        
+        <dt>Employment Type</dt>
+        <dd>{{ obj.employment_type }}</dd>
+        
+        <dt>Reason for Leaving</dt>
+        <dd>{{ obj.reason_for_leaving }}</dd>
+        
+        <div class="highlights">
+          <dt>Highlights</dt>
+          {% for highlight in obj.highlights.all %}
+            <dd>{{ highlight.highlight_text }}</dd>
+          {% endfor %}    
+        </div>  
+      </dl>
+    </article>
+  {% empty %}
+    <p>No records available.</p>
+  {% endfor %}
+</section>
+{% endblock %}

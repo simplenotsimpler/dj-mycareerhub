@@ -1,0 +1,4 @@
+-r requirements/django.txt
+-r requirements/django-third-party.txt
+-r requirements/python.txt
+-r requirements/dev.txt
