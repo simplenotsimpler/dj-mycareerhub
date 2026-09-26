@@ -1,0 +1,6 @@
+/* Keep textareas compact on smaller screens while allowing them to grow with content. See https://www.youtube.com/watch?v=qu1jE41O_8o&t=470s */
+textarea {
+  width: 75ch;
+  min-height: 2lh;
+  field-sizing: content;
+}

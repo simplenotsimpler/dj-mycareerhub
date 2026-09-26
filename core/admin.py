@@ -31,7 +31,6 @@ from core.singleton import SingletonModelAdmin
 from core.utils import (
     AdminMediaMixin,
     DefaultForeignKeyAdminMixin,
-    FormOverridesMixin,
     ListDisplayMixin,
     register_current_app_models,
 )
@@ -45,23 +44,23 @@ class BasicsAdmin(SingletonModelAdmin):
     pass
 
 
-class HighlightInline(FormOverridesMixin, admin.TabularInline):
+class HighlightInline(admin.TabularInline):
     model = Highlight
     extra = 0
 
 
-class KeywordInline(FormOverridesMixin, admin.TabularInline):
+class KeywordInline(admin.TabularInline):
     model = Keyword
     extra = 0
 
 
-class OrgAddressesInline(FormOverridesMixin, admin.TabularInline):
+class OrgAddressesInline(admin.TabularInline):
     model = OrgAddress
     extra = 0
 
 
 @admin.register(OrgAddress)
-class OrgAddress(FormOverridesMixin, admin.ModelAdmin):
+class OrgAddress(AdminMediaMixin, admin.ModelAdmin):
     """Useful when importing historical data that need to manually connect."""
     list_display = ['org', 'address', 'is_closed', 'notes']
     list_display_links = ['org', 'address', 'is_closed', 'notes']
@@ -112,7 +111,7 @@ class LocationTypeAdmin(admin.ModelAdmin):
 
 
 @admin.register(Contact)
-class ContactAdmin(FormOverridesMixin, AdminMediaMixin, ListDisplayMixin, DefaultForeignKeyAdminMixin, admin.ModelAdmin):
+class ContactAdmin(AdminMediaMixin, ListDisplayMixin, DefaultForeignKeyAdminMixin, admin.ModelAdmin):
     # NOTE: unable to filter by properties since builds a SQL query. see https://forum.djangoproject.com/t/django-filter-can-it-handle-property-attributes/13808
     search_fields = ['name']
     list_filter = ['current_reference', 'background_check']
@@ -145,7 +144,7 @@ class ContactAdmin(FormOverridesMixin, AdminMediaMixin, ListDisplayMixin, Defaul
 
 
 @admin.register(Organization)
-class OrgAdmin(FormOverridesMixin, admin.ModelAdmin):
+class OrgAdmin(AdminMediaMixin, admin.ModelAdmin):
     inlines = [OrgAddressesInline]
 
     def get_addresses(self, obj):
@@ -164,7 +163,7 @@ class OrgAdmin(FormOverridesMixin, admin.ModelAdmin):
 
 
 @admin.register(Skill)
-class SkillAdmin(FormOverridesMixin, admin.ModelAdmin):
+class SkillAdmin(AdminMediaMixin, admin.ModelAdmin):
     # This just works - keywords are automatically filtered
     inlines = [KeywordInline]
 
@@ -179,7 +178,7 @@ class SkillAdmin(FormOverridesMixin, admin.ModelAdmin):
 
 
 @admin.register(Job)
-class JobAdmin(FormOverridesMixin, AdminMediaMixin, ListDisplayMixin, DefaultForeignKeyAdminMixin, admin.ModelAdmin):
+class JobAdmin(AdminMediaMixin, ListDisplayMixin, DefaultForeignKeyAdminMixin, admin.ModelAdmin):
 
     search_fields = ['position', 'employer_address__org__name']
     list_filter = [('start_date', DateRangeQuickSelectListFilterBuilder()),
@@ -233,7 +232,7 @@ class JobAdmin(FormOverridesMixin, AdminMediaMixin, ListDisplayMixin, DefaultFor
 
 
 @admin.register(Education)
-class EducationAdmin(FormOverridesMixin, AdminMediaMixin, ListDisplayMixin, admin.ModelAdmin):
+class EducationAdmin(AdminMediaMixin, ListDisplayMixin, admin.ModelAdmin):
     readonly_fields = ('institution',)
     fieldsets = (
         (None, {

@@ -11,7 +11,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMix
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F, Max
-from django.forms import Textarea
 from PIL import Image
 
 """
@@ -87,7 +86,7 @@ def register_current_app_models():
             ):
                 continue
             else:
-                class ModelAdmin(FormOverridesMixin, ListDisplayMixin, admin.ModelAdmin):
+                class ModelAdmin(AdminMediaMixin, ListDisplayMixin, admin.ModelAdmin):
                     pass
 
                 admin.site.register(model, ModelAdmin)
@@ -174,16 +173,10 @@ class UUIDPrimaryKeyModelMixin(models.Model):
         abstract = True
 
 
-class FormOverridesMixin:
-    formfield_overrides = {
-        models.TextField: {'widget': Textarea(attrs={'rows': 3, 'cols': 75})},
-    }
-
-
 class AdminMediaMixin:
     class Media:
         css = {
-            'all': ['admin/css/toggle_end_date.css', 'admin/css/toggle_current_reference.css', 'admin/css/custom_changelists.css'],
+            'all': ['admin/css/toggle_end_date.css', 'admin/css/toggle_current_reference.css', 'admin/css/custom_changelists.css', 'admin/css/textarea.css'],
 
         }
         js = ['admin/js/toggle_end_date.js', 'admin/js/validate_iso_date.js',
@@ -300,7 +293,7 @@ class MinMaxModelForm(forms.ModelForm):
     minmax_fields = {}  # {'order': {'min': 1, 'max': None}}
 
     class Meta:
-        fields = '__all__' # noqa: DJ007
+        fields = '__all__'  # noqa: DJ007
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
