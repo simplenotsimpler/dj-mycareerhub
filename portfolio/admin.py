@@ -13,6 +13,7 @@ from portfolio.models import (
 )
 from portfolio.models_lookup import TwitterCardType
 
+#TODO use AdminMediaMixin
 
 @admin.register(SEOConfig)
 class SEOConfigAdmin(SingletonModelAdmin):

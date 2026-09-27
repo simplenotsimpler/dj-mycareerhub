@@ -21,6 +21,7 @@ def clean_uri(string_uri):
 
     return host_name + path_name
 
+
 class ResumeContextMixin:
     def get_resume_context(self, resume):
         resume.basics.website = clean_uri(resume.basics.website)
@@ -51,7 +52,7 @@ class ResumeDetailView(StaffRequiredMixin, ResumeContextMixin, DetailView):
 
 
 class ResumeDocxView(StaffRequiredMixin, ResumeContextMixin, DetailView):
-    # TODO tweak Word formatting for keeping text together when get actual data. NOTE: may need to update model to limit the professional profile
+
     model = Resume
 
     def render_to_response(self, context, **response_kwargs):
@@ -61,6 +62,7 @@ class ResumeDocxView(StaffRequiredMixin, ResumeContextMixin, DetailView):
         response = HttpResponse(
             content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         )
+        # TODO name the file better
         response['Content-Disposition'] = f'attachment; filename=resume-{self.object.pk}.docx'
         tpl.save(response)
         return response

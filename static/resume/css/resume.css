@@ -111,8 +111,6 @@ li {
   margin: var(--padding) 0;
 }
 
-/* TODO: fix print view - skills is leaving large amount of white space on first page. not sure if CSS vs reordering sections will fix. same issue in both FF and Chrome. */
-
 /**
  * =============================================
  * =        GENERAL PRINT STYLES               =
@@ -121,6 +119,7 @@ li {
  */
 
 /* Defining all page breaks */
+/* Note: page-break* deprecated */
 a,
 blockquote,
 q,
@@ -132,9 +131,8 @@ dl,
 p,
 p > span,
 li,
-section,
 article {
-  page-break-inside: avoid;
+  break-inside: avoid;
 }
 
 h1,
@@ -145,8 +143,8 @@ h5,
 h6,
 img,
 figure {
-  page-break-after: avoid;
-  page-break-inside: avoid;
+  break-after: avoid;
+  break-inside: avoid;
 }
 
 @media print {

@@ -1,13 +1,13 @@
 from django.contrib import admin
 
-from core.utils import DefaultForeignKeyAdminMixin
+from core.utils import AdminMediaMixin, DefaultForeignKeyAdminMixin
 from resumes.models import Resume
 
 # MAYBE option to export in JSON Resume format?
 
-
+#TODO select highlights individually to include on resume
 @admin.register(Resume)
-class ResumeAdmin(DefaultForeignKeyAdminMixin, admin.ModelAdmin):
+class ResumeAdmin(AdminMediaMixin,DefaultForeignKeyAdminMixin, admin.ModelAdmin):
 
     list_display = ['name', 'is_public', 'created_at',
                     'updated_at', 'print_link', 'word_link']

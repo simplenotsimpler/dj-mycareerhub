@@ -20,7 +20,8 @@ from core.utils import UUIDPrimaryKeyModelMixin
 class Resume(UUIDPrimaryKeyModelMixin, models.Model):
     name = models.CharField(max_length=125, unique=True,
                             verbose_name='Resume name')
-    professional_profile = models.TextField(blank=True, default='')
+    #TODO add target_job
+    professional_profile = models.TextField(max_length=750,blank=True, default='', help_text='Keep concise: 50–100 words recommended, 125 words max.')
     is_public = models.BooleanField(default=False)
     """
       NOTE: 
