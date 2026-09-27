@@ -1,8 +1,10 @@
 # NOTE: This is a python package so no need to add it to Django apps
+import re
 from urllib.parse import urlparse
 
 from django.http import HttpResponse
 from django.views.generic import DetailView
+from django.utils.http import content_disposition_header
 from docxtpl import DocxTemplate
 
 from core.models import Keyword
@@ -22,6 +24,19 @@ def clean_uri(string_uri):
     return host_name + path_name
 
 
+def clean_filename_part(value):
+    value = value.strip()
+    value = re.sub(r'[\s_-]+', '-', value)
+    value = re.sub(r'[^\w-]', '', value)
+    return value.strip('-')
+
+
+def get_resume_filename(resume):
+    candidate_name = clean_filename_part(resume.basics.name)
+    target_position = clean_filename_part(resume.target_position)
+    return f'{candidate_name}-{target_position}-Resume'
+
+
 class ResumeContextMixin:
     def get_resume_context(self, resume):
         resume.basics.website = clean_uri(resume.basics.website)
@@ -39,6 +54,7 @@ class ResumeContextMixin:
             'skills': Keyword.group_by_skill(resume.keywords.all(), sort=True),
             'jobs': resume.jobs.all(),
             'educations': resume.educations.all(),
+            'resume_filename': get_resume_filename(resume),
         }
 
     def get_context_data(self, **kwargs):
@@ -61,10 +77,16 @@ class ResumeDocxView(StaffRequiredMixin, ResumeContextMixin, DetailView):
         # ← Make sure this path is correct
         tpl = DocxTemplate('templates/resume/resume_template.docx')
         tpl.render(context)
+
+        filename = f'{context["resume_filename"]}.docx'
+
         response = HttpResponse(
             content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         )
-        # TODO name the file better
-        response['Content-Disposition'] = f'attachment; filename=resume-{self.object.pk}.docx'
+        response['Content-Disposition'] = content_disposition_header(
+            True,
+            filename,
+        )
+
         tpl.save(response)
         return response
