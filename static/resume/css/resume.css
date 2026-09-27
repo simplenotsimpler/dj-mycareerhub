@@ -53,6 +53,11 @@ h1 {
   text-transform: uppercase;
 }
 
+.target-position {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
 .contact-line {
   margin: 0;
 }

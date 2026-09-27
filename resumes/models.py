@@ -20,8 +20,11 @@ from core.utils import UUIDPrimaryKeyModelMixin
 class Resume(UUIDPrimaryKeyModelMixin, models.Model):
     name = models.CharField(max_length=125, unique=True,
                             verbose_name='Resume name')
-    #TODO add target_job
-    professional_profile = models.TextField(max_length=750,blank=True, default='', help_text='Keep concise: 50–100 words recommended, 125 words max.')
+    target_position = models.CharField(max_length=125)
+    show_target_position = models.BooleanField(default=False)
+    # TODO fix hyphen character
+    professional_profile = models.TextField(
+        max_length=750, blank=True, default='', help_text='Keep concise: 50–100 words recommended, 125 words max.')
     is_public = models.BooleanField(default=False)
     """
       NOTE: 

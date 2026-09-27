@@ -32,6 +32,8 @@ class ResumeContextMixin:
             'is_public': resume.is_public,
             'phone': resume.basics.phone_national,
             'email': resume.email,
+            'target_position': resume.target_position,
+            'show_target_position': resume.show_target_position,
             'professional_profile': resume.professional_profile,
             'social_urls': social_urls,
             'skills': Keyword.group_by_skill(resume.keywords.all(), sort=True),

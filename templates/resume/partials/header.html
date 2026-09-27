@@ -6,6 +6,9 @@
             {{ basics.name}}
           {% endif %}
         </h1>
+        {% if show_target_position %}
+          <p class="target-position">{{target_position }}</p>
+        {% endif%}      
         <p class="contact-line">{% if not is_public and phone %}{{phone}} |{% endif %}  {% if email %}{{email}} | {% endif %}{{basics.address.city_region}}</p>
         <p class="contact-line">          
           {% if social_urls  %}{{social_urls|join:" | "}} | {% endif %}          
