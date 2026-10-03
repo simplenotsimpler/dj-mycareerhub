@@ -433,7 +433,7 @@ class Job(UUIDPrimaryKeyModelMixin, FormatDatesMixin):
         ordering = [*get_sort_order()]
 
     def __str__(self):
-        return f'{self.position} at {self.employer}'
+        return f'{self.position} | {self.employer} | {self.start_date_formatted} - {self.end_date_formatted}'
 
     @property
     def employer(self):
