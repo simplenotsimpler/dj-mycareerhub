@@ -99,6 +99,28 @@ class Highlight(UUIDPrimaryKeyModelMixin):
     def __str__(self):
         return self.highlight_text
 
+    @classmethod
+    def group_by_job(cls, highlights_queryset, *, sort=False):
+        job_highlights = defaultdict(list)
+
+        highlights = (
+            highlights_queryset
+            .filter(job__isnull=False)
+            .select_related('job')
+        )
+
+        if sort:
+            highlights = highlights.order_by(
+                '-job__start_date',
+                Lower('job__position'),
+                Lower('highlight_text'),
+            )
+
+        for highlight in highlights:
+            job_highlights[highlight.job].append(highlight)
+
+        return dict(job_highlights)
+
 
 class Organization(UUIDPrimaryKeyModelMixin):
     name = models.CharField(max_length=100, unique=True)
