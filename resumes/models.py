@@ -7,6 +7,7 @@ from core.models import (
     BasicsEmail,
     BasicsSocialProfile,
     Education,
+    Highlight,
     Job,
     Keyword,
 )
@@ -21,7 +22,7 @@ class Resume(UUIDPrimaryKeyModelMixin, models.Model):
     name = models.CharField(max_length=125, unique=True,
                             verbose_name='Resume name')
     target_position = models.CharField(max_length=125)
-    show_target_position = models.BooleanField(default=False)    
+    show_target_position = models.BooleanField(default=False)
     professional_profile = models.TextField(
         max_length=750, blank=True, default='', help_text='Keep concise: 50-100 words recommended, 125 words max.')
     is_public = models.BooleanField(default=False)
@@ -53,7 +54,10 @@ class Resume(UUIDPrimaryKeyModelMixin, models.Model):
         Job,
         blank=True
     )
-
+    highlights = models.ManyToManyField(
+        Highlight,
+        blank=True,
+    )
     educations = models.ManyToManyField(
         Education,
         blank=True
