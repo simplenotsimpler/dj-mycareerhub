@@ -3,8 +3,8 @@ import re
 from urllib.parse import urlparse
 
 from django.http import HttpResponse
-from django.views.generic import DetailView
 from django.utils.http import content_disposition_header
+from django.views.generic import DetailView
 from docxtpl import DocxTemplate
 
 from core.models import Keyword

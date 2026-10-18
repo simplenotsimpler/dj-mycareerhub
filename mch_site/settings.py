@@ -37,9 +37,6 @@ DEBUG = config('DEBUG', default=False, cast=bool)
 ALLOWED_HOSTS = config(
     'ALLOWED_HOSTS', default='localhost,127.0.0.1').split(',')
 
-# check if only deploying locally
-LOCAL = config('LOCAL', default=False, cast=bool)
-
 # check if using sample data
 USE_SAMPLE_DATA = config('USE_SAMPLE_DATA', default=False, cast=bool)
 
@@ -47,21 +44,20 @@ USE_SAMPLE_DATA = config('USE_SAMPLE_DATA', default=False, cast=bool)
 LOCAL_DB_NAME = config('REAL_LOCAL_DB_NAME')
 LOCAL_DB_BACKUP_DIR = config('REAL_LOCAL_DB_BACKUP_DIR')
 FIXTURES_EXPORT_DIR = config('REAL_FIXTURES_EXPORT_DIR')
-VANILLA_EXPORT_DIR=config('REAL_VANILLA_EXPORT_DIR')
+VANILLA_EXPORT_DIR = config('REAL_VANILLA_EXPORT_DIR')
 MEDIA_BACKUP_DIR = config('REAL_MEDIA_BACKUP_DIR')
 
 if USE_SAMPLE_DATA:
     LOCAL_DB_NAME = config('SAMPLE_LOCAL_DB_NAME')
     LOCAL_DB_BACKUP_DIR = config('SAMPLE_LOCAL_DB_BACKUP_DIR')
     FIXTURES_EXPORT_DIR = config('SAMPLE_FIXTURES_EXPORT_DIR')
-    VANILLA_EXPORT_DIR=config('SAMPLE_VANILLA_EXPORT_DIR')
+    VANILLA_EXPORT_DIR = config('SAMPLE_VANILLA_EXPORT_DIR')
     MEDIA_BACKUP_DIR = config('SAMPLE_MEDIA_BACKUP_DIR')
 
 
 # Application definition
 # separate apps into categories so easier to maintain
 DJANGO_APPS = [
-    'django.contrib.postgres',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -72,13 +68,13 @@ DJANGO_APPS = [
 
 THIRD_PARTY_APPS = [
     'django_distill',
-    #pip install django-money
+    # pip install django-money
     'djmoney',
     'django_extensions',
     'django_icons',
-    #pip install django-admin-rangefilter
+    # pip install django-admin-rangefilter
     'rangefilter',
-    #pip install "django-phonenumber-field[phonenumberslite]"
+    # pip install "django-phonenumber-field[phonenumberslite]"
     'phonenumber_field',
 ]
 
@@ -124,24 +120,12 @@ WSGI_APPLICATION = 'mch_site.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-if LOCAL:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / LOCAL_DB_NAME,
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / LOCAL_DB_NAME,
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': config('DB_NAME'),
-            'USER': config('DB_USER'),
-            'PASSWORD': config('DB_PASSWORD'),
-            'HOST': config('DB_HOST'),
-            'PORT': config('DB_PORT'),
-        }
-    }
+}
 
 
 # Password validation
@@ -177,9 +161,8 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
-
 # https://learndjango.com/tutorials/django-static-files
-# pre-production settings - add Whitenoise later when go to production
+
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -234,7 +217,6 @@ DJANGO_ICONS = {
 }
 
 # Logging setup
-# NOTE: only used for logging the contact form. set up for use in dev & production
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -269,51 +251,6 @@ LOGGING = {
         },
     },
 }
-
-# have to have this here so processes during setup. otherwise, app not loaded yet errors.
-# Parse ADMINS from .env
-def parse_admins(admins_str):
-    return [
-        admin.strip()
-        for admin in admins_str.split(',')
-        if admin.strip()
-    ]
-
-
-# Only apply the following settings if DEBUG is False (for production)
-# Theoretically, can run SSL via dev server per https://nurettinabaci.com/enable-https-in-django-localhost-e18d8861b892
-# But may not load CSS & JS if use dev server & DEBUG=True
-if not DEBUG:
-    # Security settings
-    SECURE_SSL_REDIRECT = True
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-
-    # HTTP Strict Transport Security (HSTS)
-    SECURE_HSTS_SECONDS = config('SECURE_HSTS_SECONDS', default=3600, cast=int)
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
-
-    # Clickjacking Protection
-    X_FRAME_OPTIONS = 'DENY'
-
-    # Production email backend    
-    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-    EMAIL_HOST = config('EMAIL_HOST')
-    EMAIL_PORT = config('EMAIL_PORT', cast=int)
-    EMAIL_HOST_USER = config('EMAIL_HOST_USER')
-    EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
-    EMAIL_USE_TLS = config('EMAIL_USE_TLS', cast=bool, default=True)
-
-    # Admin stuff
-    ADMINS = parse_admins(config('ADMINS', default=''))
-    MANAGERS = ADMINS
-
-    SERVER_EMAIL = config('SERVER_EMAIL')
-
-
-# Development email backend (console)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Phone number field settings
 PHONENUMBER_DEFAULT_REGION = 'US'

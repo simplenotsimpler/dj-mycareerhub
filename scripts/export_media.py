@@ -1,9 +1,7 @@
 import shutil
-import sys
 from pathlib import Path
 
 import wslPath
-from django.conf import settings
 
 from .script_settings import (
     MEDIA_BACKUP_DIR,
@@ -22,12 +20,4 @@ def export_media():
 
 
 def run():
-    if settings.LOCAL:
-        export_media()
-
-    else:
-        print("""
-              Sorry, this is only for local config using SQLite database and storage.
-              Quitting export local db data...
-              """)
-        sys.exit()
+    export_media()

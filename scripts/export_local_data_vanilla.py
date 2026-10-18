@@ -3,12 +3,10 @@ Export local Django data to flattened vanilla JSON.
 """
 
 import json
-import sys
 from io import StringIO
 from pathlib import Path
 
 import wslPath
-from django.conf import settings
 from django.core.management import CommandError, call_command
 
 from .script_settings import (
@@ -116,11 +114,4 @@ def export_data_vanilla():
 
 
 def run():
-    if settings.LOCAL:
-        export_data_vanilla()
-    else:
-        print("""
-              Sorry, this is only for local config using SQLite database and storage.
-              Quitting export local db data...
-              """)
-        sys.exit()
+    export_data_vanilla()

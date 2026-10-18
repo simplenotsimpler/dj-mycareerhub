@@ -7,11 +7,9 @@
 
 """
 
-import sys
 from pathlib import Path
 
 import wslPath
-from django.conf import settings
 from django.core.management import CommandError, call_command
 
 from .script_settings import (
@@ -71,11 +69,4 @@ def export_fixtures():
 
 
 def run():
-    if settings.LOCAL:
-        export_fixtures()
-    else:
-        print("""
-              Sorry, this is only for local config using SQLite database and storage.
-              Quitting export local db data...
-              """)
-        sys.exit()
+    export_fixtures()

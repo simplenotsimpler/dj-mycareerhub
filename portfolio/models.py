@@ -169,15 +169,3 @@ class Portfolio(UUIDPrimaryKeyModelMixin, SingletonModel):
 
     def __str__(self):
         return f"Portfolio {self.pk or 'New'}"
-
-
-class ContactSubmission(UUIDPrimaryKeyModelMixin, models.Model):
-    # Optional: used only for traditional server deployments.
-    name = models.CharField(max_length=125)
-    email = models.EmailField()
-    phone = models.CharField(max_length=50, blank=True, default='')
-    message = models.TextField()
-    submitted_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f'{self.name} – {self.email}'

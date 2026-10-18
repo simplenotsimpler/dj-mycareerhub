@@ -61,6 +61,7 @@
 
 | Field | Type | Null | Blank | Default | Related Model |
 |-------|------|------|-------|---------|---------------|
+| resume | ManyToManyField | True | False | None | resumes.Resume |
 | id | UUIDField(32) | False | False | uuid4 |  |
 | highlight_text | TextField(275) | False | True |  |  |
 | job | ForeignKey | True | True | NOT_PROVIDED | core.Job |
@@ -328,17 +329,6 @@
 | social_profiles | ManyToManyField | False | True | NOT_PROVIDED | core.BasicsSocialProfile |
 | keywords | ManyToManyField | False | True | NOT_PROVIDED | core.Keyword |
 
-### Model: ContactSubmission
-
-| Field | Type | Null | Blank | Default | Related Model |
-|-------|------|------|-------|---------|---------------|
-| id | UUIDField(32) | False | False | uuid4 |  |
-| name | CharField(125) | False | False | NOT_PROVIDED |  |
-| email | CharField(254) | False | False | NOT_PROVIDED |  |
-| phone | CharField(50) | False | True |  |  |
-| message | TextField | False | False | NOT_PROVIDED |  |
-| submitted_at | DateTimeField | False | True | NOT_PROVIDED |  |
-
 ## App: resumes
 
 ### Model: Resume
@@ -347,7 +337,9 @@
 |-------|------|------|-------|---------|---------------|
 | id | UUIDField(32) | False | False | uuid4 |  |
 | name | CharField(125) | False | False | NOT_PROVIDED |  |
-| professional_profile | TextField | False | True |  |  |
+| target_position | CharField(125) | False | False | NOT_PROVIDED |  |
+| show_target_position | BooleanField | False | False | False |  |
+| professional_profile | TextField(750) | False | True |  |  |
 | is_public | BooleanField | False | False | False |  |
 | basics | ForeignKey | True | False | NOT_PROVIDED | core.Basics |
 | email | ForeignKey | True | True | NOT_PROVIDED | core.BasicsEmail |
@@ -356,4 +348,5 @@
 | social_profiles | ManyToManyField | False | True | NOT_PROVIDED | core.BasicsSocialProfile |
 | keywords | ManyToManyField | False | True | NOT_PROVIDED | core.Keyword |
 | jobs | ManyToManyField | False | True | NOT_PROVIDED | core.Job |
+| highlights | ManyToManyField | False | True | NOT_PROVIDED | core.Highlight |
 | educations | ManyToManyField | False | True | NOT_PROVIDED | core.Education |

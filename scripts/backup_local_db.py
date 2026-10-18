@@ -6,11 +6,9 @@ Not tested on other OS combinations. Feel free to adapt for your use case.
 """
 
 import shutil
-import sys
 from pathlib import Path
 
 import wslPath
-from django.conf import settings
 
 from .script_settings import (
     CURRENT_DB_NAME,
@@ -25,6 +23,7 @@ from .script_settings import (
 
 # Use r in front of docstrings that have Windows paths - see https://discuss.python.org/t/getting-syntax-errors-in-docstrings-how-to-fix/50104
 
+#TODO need try/catch
 def copy_local_db():
 
     # wslPath.wslpath returns a string - https://github.com/akikuno/wslPath/blob/main/src/wslPath/main.py
@@ -38,12 +37,6 @@ def copy_local_db():
     print(f'\n{CURRENT_DB_NAME} copied to {local_backup_path}')
 
 
-def run():
-    if settings.LOCAL:
-        copy_local_db()
-    else:
-        print("""
-              Sorry, this is only for local config using SQLite database.
-              Quitting backup local db...
-              """)
-        sys.exit()
+def run():    
+    copy_local_db()
+    
