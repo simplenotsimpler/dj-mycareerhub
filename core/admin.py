@@ -147,6 +147,9 @@ class ContactAdmin(AdminMediaMixin, ListDisplayMixin, DefaultForeignKeyAdminMixi
 class OrgAdmin(AdminMediaMixin, admin.ModelAdmin):
     inlines = [OrgAddressesInline]
 
+    @admin.display(
+        description='Addresses'
+    )
     def get_addresses(self, obj):
         # display each address on separate line
         org_addresses = mark_safe('<br> '.join([
@@ -154,7 +157,6 @@ class OrgAdmin(AdminMediaMixin, admin.ModelAdmin):
         ]))
         return org_addresses
 
-    get_addresses.short_description = 'Addresses'
 
     list_display = ['name', 'short_name', 'website',
                     'get_addresses', 'notes']
@@ -167,11 +169,13 @@ class SkillAdmin(AdminMediaMixin, admin.ModelAdmin):
     # This just works - keywords are automatically filtered
     inlines = [KeywordInline]
 
+    @admin.display(
+        description='Keywords'
+    )
     def get_keywords(self, obj):
         return ', '.join([
             keyword.name for keyword in obj.keywords.all()
         ])
-    get_keywords.short_description = 'Keywords'
 
     list_display = ['name', 'get_keywords']
     list_display_links = ['name', 'get_keywords']

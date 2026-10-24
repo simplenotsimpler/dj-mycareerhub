@@ -34,7 +34,7 @@ TBD
 ## Technology
 
 - **Python:** 3.12
-- **Django:** 5.2
+- **Django:** 6.1
 - **Operating System:** Ubuntu 24.04 LTS (WSL)
 - **Databases:** SQLite
 
