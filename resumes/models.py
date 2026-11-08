@@ -13,10 +13,15 @@ from core.models import (
 )
 from core.utils import UUIDPrimaryKeyModelMixin
 
+#TODO clean up docstring - has changed enough that originally would be confusing.
 """
   NOTE: models originally developed in the dj-mch-test-resume repo
 """
 
+class JobHighlight(Highlight):
+    class Meta:
+        proxy = True
+        default_manager_name = 'highlights_with_job'
 
 class Resume(UUIDPrimaryKeyModelMixin, models.Model):
     name = models.CharField(max_length=125, unique=True,
@@ -48,15 +53,16 @@ class Resume(UUIDPrimaryKeyModelMixin, models.Model):
     # skills pulled in via keywords
     keywords = models.ManyToManyField(
         Keyword,
-        blank=True
-    )
-    jobs = models.ManyToManyField(
-        Job,
-        blank=True
-    )
-    highlights = models.ManyToManyField(
-        Highlight,
         blank=True,
+        verbose_name='Skills - Keywords',
+        help_text='Associated skills are included automatically.',            
+    )
+
+    job_highlights = models.ManyToManyField(
+        JobHighlight,
+        blank=True,
+        verbose_name='Job - Highlights',
+        help_text='Associated jobs are included automatically.',        
     )
     educations = models.ManyToManyField(
         Education,

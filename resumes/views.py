@@ -36,7 +36,6 @@ def get_resume_filename(resume):
     target_position = clean_filename_part(resume.target_position)
     return f'{candidate_name}-{target_position}-Resume'
 
-
 class ResumeContextMixin:
     def get_resume_context(self, resume):
         resume.basics.website = clean_uri(resume.basics.website)
@@ -52,7 +51,7 @@ class ResumeContextMixin:
             'professional_profile': resume.professional_profile,
             'social_urls': social_urls,
             'skills': Keyword.group_by_skill(resume.keywords.all(), sort=True),
-            'jobs': resume.jobs.all(),
+            'job_highlights': resume.job_highlights.get_highlights_grouped_by_job(sort=True),
             'educations': resume.educations.all(),
             'resume_filename': get_resume_filename(resume),
         }

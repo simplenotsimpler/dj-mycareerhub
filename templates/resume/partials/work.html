@@ -1,20 +1,22 @@
-   <section>
-        <h2>Relevant Work</h2>
-        {% for job in jobs %}
-            <article class="job">
-              <h3>
-                {{job.position}} {% if job.position_supplement %}({{ job.position_supplement }}){% endif%}
-                <span class="job-dates">{{job.start_date_formatted}} – {{job.end_date_formatted}}
-                  </span>
-              </h3>
-              <p class="job-meta">{{job.employer.name}}, 
-                {{job.emp_location}}
-              </p>
-              <ul>
-               {% for highlight in job.highlights.all %}
-                  <li>{{highlight.highlight_text}}</li>                
+<section>
+    <h2>Relevant Work</h2>
+    {% for job, highlights in job_highlights.items %}
+        <article class="job">
+            <h3>
+                {{ job.position }} {% if job.position_supplement %}({{ job.position_supplement }}){% endif %}
+                <span class="job-dates">
+                    {{ job.start_date_formatted }} – {{ job.end_date_formatted }}
+                </span>
+            </h3>
+            <p class="job-meta">
+                {{ job.employer.name }},
+                {{ job.emp_location }}
+            </p>
+            <ul>
+                {% for highlight in highlights %}
+                    <li>{{ highlight.highlight_text }}</li>
                 {% endfor %}
-              </ul>
-            </article>
-        {% endfor %}
-      </section>
+            </ul>
+        </article>
+    {% endfor %}
+</section>
