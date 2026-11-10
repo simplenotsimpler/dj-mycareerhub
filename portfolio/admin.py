@@ -1,37 +1,35 @@
 from django.contrib import admin
 
 from core.singleton import SingletonModelAdmin
-from core.utils import register_current_app_models
+from core.utils import AdminMediaMixin, register_current_app_models
 from portfolio.forms import NavItemForm, TwitterCardTypeForm
 from portfolio.models import (
-  AboutHero,
-  Navigation,
-  NavItem,
-  Portfolio,
-  Quote,
-  SEOConfig,
+    AboutHero,
+    Navigation,
+    NavItem,
+    Portfolio,
+    Quote,
+    SEOConfig,
 )
 from portfolio.models_lookup import TwitterCardType
 
-#TODO use AdminMediaMixin
-
 @admin.register(SEOConfig)
 class SEOConfigAdmin(SingletonModelAdmin):
-  pass
+    pass
 
 
 @admin.register(AboutHero)
-class AboutHeroAdmin(SingletonModelAdmin):
+class AboutHeroAdmin(AdminMediaMixin, SingletonModelAdmin):
     pass
 
 
 @admin.register(Quote)
-class QuoteAdmin(SingletonModelAdmin):
+class QuoteAdmin(AdminMediaMixin, SingletonModelAdmin):
     pass
 
 
 @admin.register(TwitterCardType)
-class TwitterCardTypeAdmin(admin.ModelAdmin):
+class TwitterCardTypeAdmin(AdminMediaMixin, admin.ModelAdmin):
     form = TwitterCardTypeForm
     list_display = ['name', 'order',]
     list_editable = ['order',]
@@ -42,7 +40,7 @@ class TwitterCardTypeAdmin(admin.ModelAdmin):
 
 
 @admin.register(NavItem)
-class NavItemAdmin(admin.ModelAdmin):
+class NavItemAdmin(AdminMediaMixin,admin.ModelAdmin):
     form = NavItemForm
     list_display = ['navigation', 'title', 'slug', 'order',]
     list_display_links = ['title',]
@@ -53,6 +51,7 @@ class NavItemAdmin(admin.ModelAdmin):
         return NavItemForm
 
 
+# AdminMediaMixin not applicable on inline (gets the CSS from parent)
 class NavItemInline(admin.TabularInline):
     model = NavItem
     extra = 0
@@ -62,12 +61,12 @@ class NavItemInline(admin.TabularInline):
 
 
 @admin.register(Navigation)
-class NavigationAdmin(SingletonModelAdmin):
+class NavigationAdmin(AdminMediaMixin,SingletonModelAdmin):
     inlines = [NavItemInline]
 
 
 @admin.register(Portfolio)
-class PortfolioAdmin(SingletonModelAdmin):
+class PortfolioAdmin(AdminMediaMixin, SingletonModelAdmin):
     filter_horizontal = ('social_profiles', 'keywords',)
 
 
