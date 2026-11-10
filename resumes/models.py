@@ -1,6 +1,6 @@
 from django.db import models
 from django.urls import reverse
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 
 from core.models import (
     Basics,
@@ -77,15 +77,16 @@ class Resume(UUIDPrimaryKeyModelMixin, models.Model):
 
     # https://www.abidibo.net/blog/2015/01/21/add-links-django-admin-changelist-view/
 
-    # TODO modernize with format_html
     def print_link(self):
-        return mark_safe(
-            f'<a href="{reverse("resume_detail", args=[self.id])}" target="blank">Print view</a>'
+        return format_html(
+            '<a href="{}" target="blank">Print view</a>',
+            reverse('resume_detail', args=[self.id]),
         )
     print_link.short_description = 'Print view'
 
     def word_link(self):
-        return mark_safe(
-            f'<a href="{reverse("get_word_with_pk", args=[self.id])}" target="blank">Word doc</a>'
+        return format_html(
+            '<a href="{}" target="blank">Word doc</a>',
+            reverse('get_word_with_pk', args=[self.id]),
         )
     word_link.short_description = 'Word doc'
