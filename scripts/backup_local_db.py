@@ -23,18 +23,23 @@ from .script_settings import (
 
 # Use r in front of docstrings that have Windows paths - see https://discuss.python.org/t/getting-syntax-errors-in-docstrings-how-to-fix/50104
 
-#TODO need try/catch
 def copy_local_db():
 
     # wslPath.wslpath returns a string - https://github.com/akikuno/wslPath/blob/main/src/wslPath/main.py
     # expanduser in case local path uses ~ on Linux paths. does not work w/ Windows home variables, e.g. %USERPROFILE% (CMD) or $HOME (PowerShell).
 
-    local_backup_path = Path(wslPath.wslpath(LOCAL_DB_BACKUP_DIR)).expanduser(
-    ) / Path(f'{FILE_TIMESTAMP}_{CURRENT_DB_STEM}.sqlite3')
+    try:
+        local_backup_path = Path(wslPath.wslpath(LOCAL_DB_BACKUP_DIR)).expanduser(
+        ) / Path(f'{FILE_TIMESTAMP}_{CURRENT_DB_STEM}.sqlite3')
 
-    # NOTE: does not need to be escaped because passed as a Path object
-    shutil.copy(CURRENT_DB_NAME, local_backup_path)
-    print(f'\n{CURRENT_DB_NAME} copied to {local_backup_path}')
+        # NOTE: does not need to be escaped because passed as a Path object
+        shutil.copy(CURRENT_DB_NAME, local_backup_path)
+
+    except OSError as error:
+        print(f'\nUnable to copy {CURRENT_DB_NAME}: {error}')
+
+    else:
+        print(f'\n{CURRENT_DB_NAME} copied to {local_backup_path}')
 
 
 def run():    
