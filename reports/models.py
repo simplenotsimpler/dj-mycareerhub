@@ -34,7 +34,7 @@ class WorkHistoryAll(Job):
 class WorkHistoryRecentManager(models.Manager):
     def get_queryset(self) -> models.QuerySet:
         # show only within the last 10 calendar years
-        cutoff = date(date.today().year - 10, 1, 1) #noqa: DTZ011
+        cutoff = date(date.today().year - 10, 1, 1)
         return super().get_queryset().filter(start_date__gte=cutoff)
 
 

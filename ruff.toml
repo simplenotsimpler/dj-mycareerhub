@@ -1,3 +1,5 @@
+#minimum compatible version Ruff targets
+target-version = "py312"
 
 extend-exclude = [
   # Environments

@@ -255,7 +255,7 @@ class Contact(UUIDPrimaryKeyModelMixin):
 
     @property
     def how_long_known(self):
-        duration = relativedelta(date.today(), self.known_since)  # noqa: DTZ011
+        duration = relativedelta(date.today(), self.known_since)
         # {duration.years} Years {duration.months} months {duration.days} days
         output = f'{duration.years} Years'
         return output

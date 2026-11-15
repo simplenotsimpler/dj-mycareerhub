@@ -1,9 +1,9 @@
 from django.contrib import admin
-from django.forms.models import ModelChoiceIterator
 
 from core.utils import AdminMediaMixin, DefaultForeignKeyAdminMixin
 from resumes.forms import ResumeAdminForm
 from resumes.models import Resume
+
 
 # MAYBE option to export in JSON Resume format?
 @admin.register(Resume)

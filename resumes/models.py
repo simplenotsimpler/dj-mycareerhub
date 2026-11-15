@@ -8,7 +8,6 @@ from core.models import (
     BasicsSocialProfile,
     Education,
     Highlight,
-    Job,
     Keyword,
 )
 from core.utils import UUIDPrimaryKeyModelMixin

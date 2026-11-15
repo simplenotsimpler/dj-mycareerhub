@@ -1,7 +1,8 @@
 from django import forms
 from django.contrib.admin.widgets import FilteredSelectMultiple
-from django.forms.models import ModelChoiceIterator
 from django.forms import Script
+from django.forms.models import ModelChoiceIterator
+
 from resumes.models import Resume
 
 
