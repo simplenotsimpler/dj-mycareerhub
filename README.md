@@ -78,9 +78,16 @@ Generate a unique Django secret key with:
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-Set `SECRET_KEY` in `.env` to the generated value. For the sample installation, keep `USE_SAMPLE_DATA=True` and set `SAMPLE_LOCAL_DB_NAME` to a local SQLite filename, such as `sample.sqlite3`.
+Set `SECRET_KEY` in `.env` to the generated value.
 
-Keep the other entries in `.env.sample`. The current settings load the real-data, sample-data, backup/export, and static-site configuration values when Django starts, even when you are only running the development server. The backup, export, and publishing paths can remain placeholders for basic local use, but must be set to valid locations before using the related helper scripts.
+**Choose the database configuration:**
+
+- **Standard setup:** Set `USE_SAMPLE_DATA=False` to use the real-data database. Configure `REAL_LOCAL_DB_NAME` with the local SQLite database filename.
+- **Sample setup:** Set `USE_SAMPLE_DATA=True` to use the sample database. Configure `SAMPLE_LOCAL_DB_NAME` with a local SQLite filename, such as `sample.sqlite3`. This keeps sample data separate from the real-data database.
+
+Selecting the sample database does not automatically populate it with sample records. Data loading is handled separately through the project menu.
+
+Keep the remaining entries from `.env.sample`, including settings for both database configurations. Backup, export, and static-site paths can remain placeholders for basic local development but must be set to valid locations before using their respective helper scripts.
 
 Set `GH_TOKEN` to a valid GitHub token to enable retrieval of pinned repositories for the portfolio page.
 
@@ -92,15 +99,23 @@ Create the local database and apply the migrations:
 python manage.py migrate
 ```
 
-### Load Sample Data
+### Load Lookup Tables and Optional Sample Data
 
-Load the included lookup tables, sample career and resume data, sample portfolio media, and portfolio data using the project script:
+After applying migrations, use the project menu to load the default lookup tables or optional sample data:
 
 ```bash
-python manage.py runscript load_data
+python menu.py
 ```
 
-When the **Load Data Menu** appears, select `F` to load all sample data in the required order. The command uses Django Extensions, which is installed through `requirements.txt`.
+At the **Main Menu**, select `1` (Load data) to open the **Load Data Menu**.
+
+The available options include:
+
+- **A:** Load default lookup tables. Recommended when setting up a new database for entering your own data.
+- **B–E:** Load individual components of the sample data.
+- **F:** Load all sample data, including lookup tables, core career data, resume data, portfolio media, and portfolio data.
+
+Loading sample data is optional. Choose `A` to load only the lookup tables, or `F` to populate the application with the complete sample dataset. The full sample-data option loads the components in the required order.
 
 ### Create an Admin User
 
