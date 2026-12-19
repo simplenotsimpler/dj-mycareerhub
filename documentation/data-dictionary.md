@@ -144,7 +144,6 @@
 | Field | Type | Null | Blank | Default | Related Model |
 |-------|------|------|-------|---------|---------------|
 | highlights | ForeignKey | True | False | None | core.Highlight |
-| resume | ManyToManyField | True | False | None | resumes.Resume |
 | id | UUIDField(32) | False | False | uuid4 |  |
 | position | CharField(125) | False | False | NOT_PROVIDED |  |
 | position_supplement | CharField(125) | False | True |  |  |
@@ -331,6 +330,17 @@
 
 ## App: resumes
 
+### Model: JobHighlight
+
+| Field | Type | Null | Blank | Default | Related Model |
+|-------|------|------|-------|---------|---------------|
+| resume | ManyToManyField | True | False | None | resumes.Resume |
+| id | UUIDField(32) | False | False | uuid4 |  |
+| highlight_text | TextField(275) | False | True |  |  |
+| job | ForeignKey | True | True | NOT_PROVIDED | core.Job |
+| is_duty | BooleanField | False | False | False |  |
+| notes | TextField | False | True |  |  |
+
 ### Model: Resume
 
 | Field | Type | Null | Blank | Default | Related Model |
@@ -347,6 +357,5 @@
 | updated_at | DateTimeField | False | True | NOT_PROVIDED |  |
 | social_profiles | ManyToManyField | False | True | NOT_PROVIDED | core.BasicsSocialProfile |
 | keywords | ManyToManyField | False | True | NOT_PROVIDED | core.Keyword |
-| jobs | ManyToManyField | False | True | NOT_PROVIDED | core.Job |
-| highlights | ManyToManyField | False | True | NOT_PROVIDED | core.Highlight |
+| job_highlights | ManyToManyField | False | True | NOT_PROVIDED | resumes.JobHighlight |
 | educations | ManyToManyField | False | True | NOT_PROVIDED | core.Education |
