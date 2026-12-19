@@ -1,8 +1,9 @@
 babel~=2.18.0
 django-admin-rangefilter~=0.15.0
 django-distill~=4.0.6
-#pre-requisite for django_extensions graph_models
-pydotplus~=2.0.2
+# prequisite: install graphviz system-wide first
+# prerequisite for django_extensions graph_models
+pydot~=4.0.1
 django-extensions~=4.1
 django-icons~=26.2
 django-money~=3.6.2
