@@ -1,5 +1,6 @@
 # Django MyCareerHub
 
+<!-- TODO: maybe flesh this out a little more -->
 Django-based full-stack web application that provides a single source of truth for my career data. It is a minimally viable product (MVP).
 
 ## Portfolio Site
@@ -38,7 +39,87 @@ TBD
 - **Operating System:** Ubuntu 24.04 LTS (WSL)
 - **Databases:** SQLite
 
-<!-- TODO: Add Getting Started instructions for environment setup, dependencies, migrations, sample data, and running the development server. -->
+## Getting Started
+
+The instructions below assume Ubuntu 24.04 under WSL and Python 3.12. Run the commands from the repository root.
+
+### Dependency Management
+
+This project uses **pip** rather than **uv** for dependency management. Dependencies are organized into separate requirements files under `requirements/` to keep the different dependency categories distinct while using pip:
+
+- **`django.txt`:** Django and its core dependencies.
+- **`django-third-party.txt`:** Third-party Django applications and integrations.
+- **`python.txt`:** Additional Python libraries used by the application.
+- **`dev.txt`:** Development and maintenance tools.
+
+The root `requirements.txt` includes all four files, providing a single entry point for installing the complete development environment.
+
+### Set Up the Environment
+
+Create and activate a virtual environment, then install the project dependencies:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip==26.2.2
+python -m pip install -r requirements.txt
+```
+
+### Configure Environment Variables
+
+Copy the sample environment file and edit the local copy:
+
+```bash
+cp .env.sample .env
+```
+
+Generate a unique Django secret key with:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Set `SECRET_KEY` in `.env` to the generated value. For the sample installation, keep `USE_SAMPLE_DATA=True` and set `SAMPLE_LOCAL_DB_NAME` to a local SQLite filename, such as `sample.sqlite3`.
+
+Keep the other entries in `.env.sample`. The current settings load the real-data, sample-data, backup/export, and static-site configuration values when Django starts, even when you are only running the development server. The backup, export, and publishing paths can remain placeholders for basic local use, but must be set to valid locations before using the related helper scripts.
+
+Set `GH_TOKEN` to a valid GitHub token to enable retrieval of pinned repositories for the portfolio page.
+
+### Apply Database Migrations
+
+Create the local database and apply the migrations:
+
+```bash
+python manage.py migrate
+```
+
+### Load Sample Data
+
+Load the included lookup tables, sample career and resume data, sample portfolio media, and portfolio data using the project script:
+
+```bash
+python manage.py runscript load_data
+```
+
+When the **Load Data Menu** appears, select `F` to load all sample data in the required order. The command uses Django Extensions, which is installed through `requirements.txt`.
+
+### Create an Admin User
+
+Create a local superuser account for the Django admin:
+
+```bash
+python manage.py createsuperuser
+```
+
+### Run the Development Server
+
+Start Django's development server:
+
+```bash
+python manage.py runserver
+```
+
+Open the portfolio site at <http://127.0.0.1:8000/> or the admin interface at <http://127.0.0.1:8000/admin/>.
 
 ## Apps
 
