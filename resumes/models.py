@@ -12,11 +12,6 @@ from core.models import (
 )
 from core.utils import UUIDPrimaryKeyModelMixin
 
-#TODO clean up docstring - has changed enough that originally would be confusing.
-"""
-  NOTE: models originally developed in the dj-mch-test-resume repo
-"""
-
 class JobHighlight(Highlight):
     class Meta:
         proxy = True
