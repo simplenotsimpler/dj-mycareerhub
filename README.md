@@ -135,6 +135,29 @@ Open the portfolio site at <http://127.0.0.1:8000/> or the admin interface at <h
   - Maintains a local Django instance for managing data, generating resumes, and publishing a static portfolio site via Django Distill.
 - Includes helper scripts for common local development tasks.
 
+## Publishing the Static Portfolio
+
+After entering and reviewing the career and portfolio data in MyCareerHub, generate the static portfolio using Django Distill.
+
+Before generating the site, configure the following paths in `.env`:
+
+- **`DISTILL_DIR`:** Output directory for the generated static site. The sample configuration uses `<user>.github.io/docs` for a top-level GitHub Pages repository. Using the `docs` subdirectory prevents generated files from overwriting `.git` and other files in the repository root.
+- **`STATIC_SITE_REPO_DIR`:** Top-level directory of the local GitHub Pages repository (e.g., `<user>.github.io`).
+- **`STATIC_SITE_README`:** Source path to the portfolio README (`documentation/portfolio_docs/README.md`).
+- **`STATIC_SITE_LICENSE`:** Source path to the portfolio license (`documentation/portfolio_docs/LICENSE`).
+
+A valid `GH_TOKEN` is needed to retrieve pinned GitHub repositories for the portfolio.
+
+Generate the static site and collect static files:
+
+```bash
+python manage.py runscript publish_to_github
+```
+
+When prompted, enter `yes` to copy the portfolio README and LICENSE into the GitHub Pages repository root, or `no` to skip copying them.
+
+The script generates the static site and optionally copies the documentation files locally. It does not commit or push changes to GitHub. Review the generated files, then commit and push the changes from the local GitHub Pages repository.
+
 # License
 
 This project is [MIT licensed](./LICENSE).
