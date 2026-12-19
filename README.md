@@ -1,7 +1,6 @@
 # Django MyCareerHub
 
-<!-- TODO: maybe flesh this out a little more -->
-Django-based full-stack web application that provides a single source of truth for my career data. It is a minimally viable product (MVP).
+Django-based full-stack web application that provides a single source of truth for career data, generates ATS-compliant resumes, and builds a static portfolio site featuring pinned GitHub repositories. It is a minimally viable product (MVP).
 
 ## Portfolio Site
 
