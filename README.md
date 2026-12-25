@@ -4,7 +4,11 @@ Django-based full-stack web application that provides a single source of truth f
 
 ## Portfolio Site
 
-TBD
+[Portfolio publishing repo](https://github.com/simplenotsimpler/simplenotsimpler.github.io)
+
+[GitHub page](https://simplenotsimpler.github.io/)
+
+[SimpleNotSimpler.com](https://simplenotsimpler.com/)
 
 ## Details
 
