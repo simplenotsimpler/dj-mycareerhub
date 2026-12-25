@@ -12,6 +12,7 @@ from core.models import (
 )
 from core.utils import UUIDPrimaryKeyModelMixin
 
+
 class JobHighlight(Highlight):
     class Meta:
         proxy = True
